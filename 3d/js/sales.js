@@ -222,7 +222,7 @@ export function rentFor(u, ph) {
   if (ph === 'ubl') {   // Underbank Lofts: Investment Report forecast (Oct 2026) 1 bed £1,250–1,300, 2 bed £1,500–1,550
     if (u.beds === 2) return { pcm: 1500, why: ['two-bed, Investment Report forecast'] };
     r = 1250;
-    if (u.plot === 13) { r += 25; why.push('top-floor corner, vaulted, extra eaves space'); }
+    if (u.plot === 13) { r += 25; why.push('top-floor corner, vaulted'); }
     if (u.plot === 1) why.push('the largest one-bed, lower ground');
     return { pcm: r, why };
   }
@@ -230,7 +230,7 @@ export function rentFor(u, ph) {
     if (u.beds === 3) return { pcm: 1350, why: ['three-bed townhouse, Brik estimate'] };
     r = 875;
     if (u.type === '1B') { r += 25; why.push('corner, dual aspect'); }
-    if (u.type === '1C+') { r += 25; why.push('the largest one-bed'); }
+    if (u.type === '1D') { r += 25; why.push('the largest one-bed'); }
     if (u.plot === 19) { r -= 25; why.push('a little smaller'); }
     return { pcm: r, why };
   }
@@ -259,7 +259,7 @@ export const OSL_PICKS = { 17: 'Charlie’s pick · corner one-bed', 1: 'End tow
 export function oslPitch(u) {
   const p = { badge: OSL_PICKS[u.plot] || null, head: '', points: [], supply: null };
   if (u.house) {
-    p.head = u.plot === 1 ? 'The end townhouse on Henry Street: the biggest of the nine, on the splayed corner.' : 'A proper three-bed townhouse with its own front door on Syddall Street and a garden behind.';
+    p.head = u.plot === 1 ? 'The end townhouse on Henry Street, on the splayed corner.' : 'A proper three-bed townhouse with its own front door on Syddall Street and a garden behind.';
     p.points = ['Three bedrooms over three floors: kitchen and dining to the front, living room onto the garden, a top-floor bedroom under the rooflights.',
       'Freehold, with a private south-south-east facing garden and its own bin and bike store.',
       'Nine in the whole scheme, all on one terrace stepping up Syddall Street.'];
@@ -268,8 +268,8 @@ export function oslPitch(u) {
   if (u.type === '1B') {
     p.head = 'The corner apartment: light from Syddall Street and Oldham Street, right behind the painted name.';
     p.points = ['Dual-aspect living room on the chamfered corner, with the tall warehouse windows on two sides.', 'Off the stair core, so there is no walkway past your windows.', 'Only three corner apartments in the building, one per floor.'];
-  } else if (u.type.startsWith('1C')) {
-    p.head = u.type === '1C+' ? 'The largest one-bed in the building, on the quiet Oldham Street wing.' : 'Ground floor on the Oldham Street wing, over the residents’ garden.';
+  } else if (u.type.startsWith('1C') || u.type === '1D') {
+    p.head = u.type === '1D' ? 'The largest one-bed in the building, on the top floor of the quiet Oldham Street wing.' : u.floor === 0 ? 'Ground floor on the Oldham Street wing, over the residents’ garden.' : 'First floor on the Oldham Street wing, over the residents’ garden.';
     p.points = ['Living room windows look down onto the residents’ garden; the bedroom faces Oldham Street.', 'Front door straight off the stair landing.', 'A hall with storage and a separate double bedroom.'];
   } else {
     p.head = u.floor === 2 ? 'Top floor under the roof, with two tall windows onto Syddall Street.' : u.floor === 0 ? 'Ground floor beside the archway, with two tall windows onto Syddall Street.' : 'Classic Lofts layout: two tall warehouse windows in the living room, bedroom at the back.';
@@ -294,21 +294,20 @@ export function ublPitch(u) {
     p.points = ['484 sq ft with 2.5 m ceilings in the converted 1872 Institute building.',
       'Two big original sash windows onto the bright planted garden courtyard: light and privacy below the residents’ garden.',
       'Open-plan kitchen and living, a double bedroom, shower room, utility and store.',
-      '£195,000 · forecast £1,250 pcm, about 7.7% gross.'];
+      '£195,000 · ready to move into in Q1 2027.'];
   } else if (u.plot === 13) {
-    p.head = 'The top-floor corner under the roof of the 1872 building: vaulted ceilings and four conservation rooflights.';
-    p.points = ['398 sq ft at full height and 660 sq ft in all, including the eaves room.',
+    p.head = 'The top-floor corner under the roof of the 1872 building: vaulted ceilings and big Velux rooflights.';
+    p.points = ['A one-bedroom home of 398 sq ft under the vaulted roof.',
       'Dual aspect over St Petersgate and the garden towards High Street.',
-      'Open-plan kitchen and living in the corner, a double bedroom, two shower rooms.',
-      '£205,000 · forecast £1,250–£1,300 pcm, about 7.3–7.6% gross.'];
+      'Open-plan kitchen and living in the corner, a double bedroom and a shower room.',
+      '£205,000 · ready to move into in Q1 2027.'];
   } else {
     p.head = 'Sold.'; p.points = ['Only Plots 1 and 13 remain at Underbank Lofts.'];
   }
   return p;
 }
 export const UBL_PROOF = [
-  { k: 'Rents', v: 'One-beds forecast at £1,250–£1,300 pcm (Investment Report, Oct 2026). Achieved at St Mary’s Gate nearby, May 2025: £1,100–£1,150.' },
   { k: 'The building', v: 'The 1872 Institute for the Blind, the Deaf and the Dumb by T. H. Allen, in the St Peter’s Conservation Area, with a new-build extension on High Street.' },
-  { k: 'Terms', v: '999-year lease, nil ground rent, service charge £1.99 per sq ft, 10-year build warranty. Completion Q4 2026.' },
+  { k: 'Terms', v: '999-year lease, nil ground rent, service charge £1.99 per sq ft, 10-year build warranty. Completion Q1 2027.' },
   { k: 'Only two left', v: '23 of the 25 apartments are sold. Plot 1 and Plot 13 are the last.' },
 ];
