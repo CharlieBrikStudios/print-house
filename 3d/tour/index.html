@@ -149,7 +149,7 @@ var U={};['A','B','k','oa','ob','f','r','u','t'].forEach(function(nm){U[nm]=gl.g
 gl.uniform1i(U.A,0);gl.uniform1i(U.B,1);
 var TEX={},IMGS={};
 var K8=(gl.getParameter(gl.MAX_TEXTURE_SIZE)>=8192)&&Math.min(screen.width,screen.height)>=700;
-function SRC(p){return (K8&&p.k8?'img/8k/':'img/')+p.img+'.jpg';}
+var IV='?v=1796280000';function SRC(p){return (K8&&p.k8?'img/8k/':'img/')+p.img+'.jpg'+IV;}
 function loadTex(id,cb){if(TEX[id]){cb&&cb(TEX[id]);return;}
   var im=IMGS[id]||new Image();IMGS[id]=im;
   var done=function(){if(TEX[id]){cb&&cb(TEX[id]);return;}var tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);
@@ -211,7 +211,7 @@ GROUPS.forEach(function(g){var b=document.createElement('button');b.className='t
   b.innerHTML=g[1]+'<span class="n">'+PTS.filter(function(p){return p.g===g[0];}).length+'</span>';b.addEventListener('click',function(){showTab(g[0]);});tabsEl.appendChild(b);});
 function showTab(g){tabG=g;[].forEach.call(tabsEl.children,function(b){b.setAttribute('aria-selected',b.dataset.g===g?'true':'false');});
   strip.innerHTML='';PTS.filter(function(p){return p.g===g;}).forEach(function(p){var b=document.createElement('button');b.className='th';b.type='button';b.dataset.id=p.id;
-    b.innerHTML='<span class="im"><img src="img/'+p.img+'_t.jpg" alt="" loading="lazy"></span><span class="t">'+p.name+'</span>';
+    b.innerHTML='<span class="im"><img src="img/'+p.img+'_t.jpg'+IV+'" alt="" loading="lazy"></span><span class="t">'+p.name+'</span>';
     b.addEventListener('click',function(){var h=cur&&cur.hs.find(function(x){return x.to===p.id;});go(p.id,h||null);});strip.appendChild(b);});markThumbs();}
 function markThumbs(){[].forEach.call(strip.children,function(b){var on=cur&&b.dataset.id===cur.id;b.setAttribute('aria-current',on?'true':'false');if(on&&b.scrollIntoView)b.scrollIntoView({block:'nearest',inline:'nearest'});});}
 /* ---- the site plan: a dot per point, the current one gold with a cone for the way you are looking */
