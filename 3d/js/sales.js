@@ -10,7 +10,8 @@ export const CHARLIE = {
 };
 
 // Brik's two "if I were buying" picks, straight from the Charter House Overview video
-export const PICKS = { 24: 'Charlie’s pick · two-bed', 21: 'Charlie’s pick · one-bed' };
+// no Charlie’s pick on Charter House: both picked flats (21 and 24) are sold (Charlie, 2 Dec: "Get rid of Charlie's pick")
+export const PICKS = {};
 
 const ENDS_PARK = [7, 14, 21];        // CG6 / RC1: the gallery stops before the bedroom window
 const ENDS_HARVEY = [6, 13, 20, 27];  // HV6 / RH2: same on the Harvey Street wing
@@ -150,7 +151,7 @@ export const AREA_CARDS = [
   },
   {
     id: 'charter', name: 'Charter House', kind: 'brik', pos: [11, 18, 10], tag: 'Private pre-launch',
-    lines: ['Hall & Co, 48–72 Churchgate', '27 apartments on the corner opposite St Mary’s Gate', 'One-beds from £186,000; only three two-beds', 'Charlie’s pick: Apartment 24, the top-floor corner two-bed'],
+    lines: ['Hall & Co, 48–72 Churchgate', '27 apartments on the corner opposite St Mary’s Gate', 'One-beds from £186,000; only three two-beds'],
   },
   {
     id: 'underbanks', name: 'The Underbanks', kind: 'area', pos: [-215, 10, 55], tag: '“Greater Manchester’s new Berlin”',
@@ -278,7 +279,7 @@ export function oslPitch(u) {
   return p;
 }
 export const OSL_PROOF = [
-  { k: 'Rents', v: 'One-beds forecast at £875 pcm at completion, a 6.7% gross yield at £157,000. Nearby: Warrington Street, Ashton, £955 pcm; Longlands Mill, Stalybridge, £825 pcm.' },
+  { k: 'Rents', v: 'One-beds forecast at £875 pcm at completion, a 6.6% gross yield at £158,000. Nearby: Warrington Street, Ashton, £955 pcm; Longlands Mill, Stalybridge, £825 pcm.' },
   { k: 'Transport', v: 'Hyde Central station a 9-minute walk; Manchester 7.5 miles, Stockport 5 miles.' },
   { k: 'Build', v: 'New build by Ollier Smurthwaite Architects (planning 24/00783/FUL), with a 10-year build warranty. Completion expected late 2027.' },
   { k: 'Early access', v: 'This is the private preview, before the November launch to the full database.' },
