@@ -3404,11 +3404,11 @@ const COMPLETION="September 2027";
 /* One block per apartment you're recommending (one to three). */
 const U=[
  {id:"p37",name:"Plot 37",floor:"4th floor (top)",bld:"Main building",type:"1 bed",area:432.5,price:189000,rent:1250,
-  img:"var(--kitchen)",pos:"var(--pos37)",fa:"var(--fa37)",fb:"var(--fb37)",stand:"2.65m loft ceilings, a large roof window and views of the viaduct",
-  line:"The top-floor loft in the main building: 2.65m ceilings, a large roof window and views out to Stockport's viaduct.",
-  keys:["4th (top) floor of the main building","1 bed, 432.5 sq ft","2.65m ceilings: the top floor is the only one that has them","A large roof window that fills the living space with light","Views out to Stockport's Victorian viaduct from the top floor","Bedroom faces the internal residents' garden","Front door on the external gallery walkway"],
-  quoteShort:"Top floor loft unit, the only floor that has 2.65m ceilings, and the window provides loads of light.",
-  quote:"Top floor loft unit, only floor that has 2.65m ceilings and the window provides loads of light. Much better set up than the typical small true velux roof light windows you see in most units."}
+  img:"var(--kitchen)",pos:"var(--pos37)",fa:"var(--fa37)",fb:"var(--fb37)",stand:"2.7m loft ceilings, a large roof window and views of the viaduct",
+  line:"The top-floor loft in the main building: 2.7m ceilings, a large roof window and views out to Stockport's viaduct.",
+  keys:["4th (top) floor of the main building","1 bed, 432.5 sq ft","2.7m ceilings: the top floor is the only one that has them (2.4m below)","A large roof window that fills the living space with light","Views out to Stockport's Victorian viaduct from the top floor","Bedroom faces the internal residents' garden","Front door on the external gallery walkway"],
+  quoteShort:"Top floor loft unit, the only floor that has 2.7m ceilings, and the window provides loads of light.",
+  quote:"Top floor loft unit, only floor that has 2.7m ceilings and the window provides loads of light. Much better set up than the typical small true velux roof light windows you see in most units."}
 ];
 const ONE=U.length===1;
 const SC_RATE=2.24; // £ per sq ft per year
@@ -3791,8 +3791,8 @@ function chooseTab(){return `<div class="pane"><section class="sec first tourcta
   <p class="fine">30 minutes on Microsoft Teams, at a time that suits you. No obligation.</p></div></section></div>`}
 const EARLY=`<div class="earlynote"><span class="pl"><i></i>Phase three pre-release</span><p><b>Phases one and two sold out in 5 and 7 days.</b> Phase three is next, at the same prices. Choose yours before it launches.</p></div>`;
 const AVAIL=`<div class="availnote" role="note"><span class="alive"><i></i>Available today</span><p><b>Subject to change and subject to being sold.</b> Plot 37 is offered subject to availability and can be reserved by another buyer at any time, including before phase three goes live. Reservations are taken first come, first served, and there is only one Plot 37.</p></div>`;
-const WHY37=()=>`<section class="sec why37"><div class="cap"><span>Why Plot 37</span><span>My pick of phase three</span></div><div class="duo w"><div><h3 class="big-h">The top floor, with the views.</h3><p class="lead">Of everything left, this is the one I'd buy. It's on the only floor with 2.65m ceilings, the roof window floods the living space with light, and from up here you look out to Stockport's Victorian viaduct.</p>
- <ul class="w37">${[["2.65m","ceilings","The top floor is the only one that has them."],["Roof window","not a skylight","Much bigger than the small Velux roof lights in most loft units."],["Viaduct","views","Out across the rooftops to Stockport's Victorian viaduct."],["Garden","bedroom","The bedroom faces the private residents' garden, away from the street."]].map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span><small>${c}</small></li>`).join("")}</ul>
+const WHY37=()=>`<section class="sec why37"><div class="cap"><span>Why Plot 37</span><span>My pick of phase three</span></div><div class="duo w"><div><h3 class="big-h">The top floor, with the views.</h3><p class="lead">Of everything left, this is the one I'd buy. It's on the only floor with 2.7m ceilings, the roof window floods the living space with light, and from up here you look out to Stockport's Victorian viaduct.</p>
+ <ul class="w37">${[["2.7m","ceilings","The top floor is the only one with them: 2.4m on the floors below."],["Roof window","not a skylight","Much bigger than the small Velux roof lights in most loft units."],["Viaduct","views","Out across the rooftops to Stockport's Victorian viaduct."],["Garden","bedroom","The bedroom faces the private residents' garden, away from the street."]].map(([a,b,c])=>`<li><b>${a}</b><span>${b}</span><small>${c}</small></li>`).join("")}</ul>
  <div class="row" style="margin-top:26px"><button class="b solid" data-req="p37">${S.req.p37?"Reservation requested":"Secure Plot 37 now"}</button><button class="b line" data-call>Book a call</button></div></div>
  <div class="w37pics">${IMG("skviaduct","Stockport's viaduct, which Plot 37 looks out towards","pic tall2")}${IMG("pos37","Plot 37 highlighted on the building","pic")}</div></div>
  <p class="fine">Images are indicative; the viaduct photograph is for illustration.</p></section>`;
